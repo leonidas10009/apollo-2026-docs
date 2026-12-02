@@ -1,6 +1,6 @@
 # Apollo 2026
 
-> Apollo 2026 is an independent, self-hosted, low-latency game streaming host for Windows and Linux, based on the Sunshine 2026 codebase. It adds HDR virtual displays via SudoVDA, a Web UI, per-client permissions, OTP pairing and the Artemis 2026 Android client.
+> Apollo 2026 is an independent, self-hosted, low-latency game streaming host for Windows and Linux, based on the Sunshine 2026 codebase. It adds HDR virtual displays via SudoVDA, a Web UI, per-client permissions, OTP pairing, the Artemis 2026 Android client for phones and tablets, and Artemis TV for Android TV.
 
 Key facts:
 - License: GPL-3.0-only
@@ -14,7 +14,8 @@ Key facts:
 - [Home](https://leonidas10009.github.io/apollo-2026-docs/)
 - [Install on Windows](https://leonidas10009.github.io/apollo-2026-docs/install-windows/)
 - [HDR and virtual display](https://leonidas10009.github.io/apollo-2026-docs/hdr-virtual-display/)
-- [Android TV with Artemis 2026](https://leonidas10009.github.io/apollo-2026-docs/android-tv/)
+- [Artemis 2026 for Android phones and tablets](https://leonidas10009.github.io/apollo-2026-docs/artemis-2026-android/)
+- [Artemis TV for Android TV and Google TV](https://leonidas10009.github.io/apollo-2026-docs/android-tv/)
 - [Moonlight Amlogic black screen fix](https://leonidas10009.github.io/apollo-2026-docs/moonlight-amlogic-hevc-black-screen/)
 - [Apollo 2026 vs Sunshine](https://leonidas10009.github.io/apollo-2026-docs/vs-sunshine/)
 - [FAQ and troubleshooting](https://leonidas10009.github.io/apollo-2026-docs/faq/)
@@ -25,3 +26,6 @@ Key facts:
 - [Releases](https://github.com/leonidas10009/Apollo_2026/releases)
 - [Artemis TV repository](https://github.com/leonidas10009/artemis_android_tv)
 - [Artemis TV releases](https://github.com/leonidas10009/artemis_android_tv/releases)
+
+## Support
+- [Buy Me a Coffee](https://buymeacoffee.com/leonidas10009)

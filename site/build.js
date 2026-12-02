@@ -19,6 +19,7 @@ const SITE = {
   artemisPc: 'https://github.com/leonidas10009/Artemis-pc',
   input: 'https://github.com/leonidas10009/apollo_input',
   profile: 'https://github.com/leonidas10009',
+  support: 'https://buymeacoffee.com/leonidas10009',
   version: '1.0.2',
   artemisVersion: '1.0.7',
   artemisTvVersion: '1.0.4-TV',
@@ -29,14 +30,16 @@ const NAV = {
   en: [
     { key: 'install', label: 'Install', path: '/install-windows/' },
     { key: 'hdr', label: 'HDR & virtual display', path: '/hdr-virtual-display/' },
-    { key: 'android', label: 'Android TV', path: '/android-tv/' },
+    { key: 'android', label: 'Android', path: '/artemis-2026-android/' },
+    { key: 'androidTv', label: 'Android TV', path: '/android-tv/' },
     { key: 'compare', label: 'vs Sunshine', path: '/vs-sunshine/' },
     { key: 'faq', label: 'FAQ', path: '/faq/' },
   ],
   es: [
     { key: 'install', label: 'Instalar', path: '/es/instalar-windows/' },
     { key: 'hdr', label: 'HDR y pantalla virtual', path: '/es/hdr-pantalla-virtual/' },
-    { key: 'android', label: 'Android TV', path: '/es/android-tv/' },
+    { key: 'android', label: 'Android', path: '/es/artemis-2026-android/' },
+    { key: 'androidTv', label: 'Android TV', path: '/es/android-tv/' },
     { key: 'compare', label: 'vs Sunshine', path: '/es/vs-sunshine/' },
     { key: 'faq', label: 'FAQ', path: '/es/faq/' },
   ],
@@ -83,23 +86,36 @@ const PAGES = [
     breadcrumbs: [{ name: 'HDR & virtual display', path: '/hdr-virtual-display/' }],
   },
   {
+    file: 'artemis-2026-android',
+    lang: 'en',
+    slug: '/artemis-2026-android/',
+    nav: 'android',
+    title: 'Artemis 2026 for Android Phones and Tablets — APK & Setup',
+    description:
+      'Install Artemis 2026 on an Android phone or tablet: APK variants, requirements, pairing with Apollo 2026 and Apollo-specific features. For TV, use Artemis TV.',
+    alt: '/es/artemis-2026-android/',
+    priority: '0.9',
+    changefreq: 'monthly',
+    breadcrumbs: [{ name: 'Artemis 2026 for Android', path: '/artemis-2026-android/' }],
+  },
+  {
     file: 'android-tv',
     lang: 'en',
     slug: '/android-tv/',
-    nav: 'android',
-    title: 'Artemis 2026 for Android TV — Stream Your PC to TV',
+    nav: 'androidTv',
+    title: 'Artemis TV — Android TV Client for Apollo 2026 (APK & Setup)',
     description:
-      'Install Artemis 2026 on Android TV, Google TV or a tablet: APK downloads, leanback setup, pairing with Apollo 2026 and remote power actions.',
+      'Install Artemis TV, the Android TV/Google TV edition of Artemis 2026: D-pad UI, Leanback, separate package and the tested Amlogic HEVC black-screen fix.',
     alt: '/es/android-tv/',
     priority: '0.9',
     changefreq: 'monthly',
-    breadcrumbs: [{ name: 'Android TV', path: '/android-tv/' }],
+    breadcrumbs: [{ name: 'Artemis TV', path: '/android-tv/' }],
   },
   {
     file: 'moonlight-amlogic-hevc-black-screen',
     lang: 'en',
     slug: '/moonlight-amlogic-hevc-black-screen/',
-    nav: 'android',
+    nav: 'androidTv',
     title: 'Moonlight / Artemis Black Screen on Amlogic TV Boxes — HEVC Fix',
     description:
       'Fix black screen or 1 fps HEVC playback on Xiaomi Mi Box, Onn 4K and other Amlogic Android TV devices with Artemis TV or H.264.',
@@ -174,23 +190,36 @@ const PAGES = [
     breadcrumbs: [{ name: 'HDR y pantalla virtual', path: '/es/hdr-pantalla-virtual/' }],
   },
   {
+    file: 'artemis-2026-android',
+    lang: 'es',
+    slug: '/es/artemis-2026-android/',
+    nav: 'android',
+    title: 'Artemis 2026 para Android móvil y tablet — APK y guía',
+    description:
+      'Instala Artemis 2026 en un móvil o tablet Android: variantes de APK, requisitos, emparejamiento con Apollo 2026 y funciones específicas. Para TV, usa Artemis TV.',
+    alt: '/artemis-2026-android/',
+    priority: '0.8',
+    changefreq: 'monthly',
+    breadcrumbs: [{ name: 'Artemis 2026 para Android', path: '/es/artemis-2026-android/' }],
+  },
+  {
     file: 'android-tv',
     lang: 'es',
     slug: '/es/android-tv/',
-    nav: 'android',
-    title: 'Artemis 2026 en Android TV — Juega a tu PC en la TV',
+    nav: 'androidTv',
+    title: 'Artemis TV — Cliente Android TV para Apollo 2026 (APK y guía)',
     description:
-      'Instala Artemis 2026 en Android TV, Google TV o tablet: descarga de APK, leanback, emparejamiento con Apollo 2026 y acciones de encendido remoto.',
+      'Instala Artemis TV, la edición para Android TV y Google TV de Artemis 2026: interfaz D-pad, Leanback, paquete independiente y el arreglo HEVC de Amlogic.',
     alt: '/android-tv/',
     priority: '0.8',
     changefreq: 'monthly',
-    breadcrumbs: [{ name: 'Android TV', path: '/es/android-tv/' }],
+    breadcrumbs: [{ name: 'Artemis TV', path: '/es/android-tv/' }],
   },
   {
     file: 'moonlight-amlogic-pantalla-negra',
     lang: 'es',
     slug: '/es/moonlight-amlogic-pantalla-negra/',
-    nav: 'android',
+    nav: 'androidTv',
     title: 'Moonlight / Artemis pantalla negra en TV Amlogic — arreglo HEVC',
     description:
       'Soluciona la pantalla negra o los 1 fps con HEVC en Xiaomi Mi Box, Onn 4K y otras TV Android Amlogic con Artemis TV o el modo H.264.',
@@ -394,6 +423,7 @@ function renderLayout(page, body) {
             <li><a href="${SITE.releases}">Releases</a></li>
             <li><a href="${SITE.artemis}">Artemis 2026</a></li>
             <li><a href="${SITE.artemisTv}">Artemis TV</a></li>
+            <li><a href="${SITE.support}">${page.lang === 'es' ? 'Apoyar el proyecto' : 'Support the project'}</a></li>
             <li><a href="${SITE.issues}">Issues</a></li>
             <li><a href="${SITE.license}">GPL-3.0</a></li>
           </ul>
@@ -456,7 +486,7 @@ ${PAGES.map(
     path.join(OUT, 'llms.txt'),
     `# Apollo 2026
 
-> Apollo 2026 is an independent, self-hosted, low-latency game streaming host for Windows and Linux, based on the Sunshine 2026 codebase. It adds HDR virtual displays via SudoVDA, a Web UI, per-client permissions, OTP pairing and the Artemis 2026 Android client.
+> Apollo 2026 is an independent, self-hosted, low-latency game streaming host for Windows and Linux, based on the Sunshine 2026 codebase. It adds HDR virtual displays via SudoVDA, a Web UI, per-client permissions, OTP pairing, the Artemis 2026 Android client for phones and tablets, and Artemis TV for Android TV.
 
 Key facts:
 - License: GPL-3.0-only
@@ -470,7 +500,8 @@ Key facts:
 - [Home](${SITE.baseUrl})
 - [Install on Windows](${SITE.baseUrl}install-windows/)
 - [HDR and virtual display](${SITE.baseUrl}hdr-virtual-display/)
-- [Android TV with Artemis 2026](${SITE.baseUrl}android-tv/)
+- [Artemis 2026 for Android phones and tablets](${SITE.baseUrl}artemis-2026-android/)
+- [Artemis TV for Android TV and Google TV](${SITE.baseUrl}android-tv/)
 - [Moonlight Amlogic black screen fix](${SITE.baseUrl}moonlight-amlogic-hevc-black-screen/)
 - [Apollo 2026 vs Sunshine](${SITE.baseUrl}vs-sunshine/)
 - [FAQ and troubleshooting](${SITE.baseUrl}faq/)
@@ -481,6 +512,9 @@ Key facts:
 - [Releases](${SITE.releases})
 - [Artemis TV repository](${SITE.artemisTv})
 - [Artemis TV releases](${SITE.artemisTvReleases})
+
+## Support
+- [Buy Me a Coffee](${SITE.support})
 `,
     'utf8'
   );

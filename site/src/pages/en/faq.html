@@ -17,7 +17,7 @@
 
   <div class="faq-item">
     <h3>Does it work with Moonlight?</h3>
-    <p>Yes. Apollo 2026 is compatible with Moonlight clients on Windows, macOS, Linux, iOS, Android and Android TV. <a href="https://github.com/leonidas10009/Artemis-2026">Artemis 2026</a> adds Apollo-specific features such as virtual display control, clipboard sync and remote power actions.</p>
+    <p>Yes. Apollo 2026 is compatible with Moonlight clients on Windows, macOS, Linux, iOS, Android and Android TV. <a href="https://github.com/leonidas10009/Artemis-2026">Artemis 2026</a> for phones and tablets and <a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a> for Android TV add Apollo-specific features such as virtual display control, clipboard sync and remote power actions.</p>
   </div>
 
   <div class="faq-item">
@@ -56,8 +56,8 @@
   </div>
 
   <div class="faq-item">
-    <h3>Play Protect blocks Artemis 2026 on my TV</h3>
-    <p>The 1.0.7 APK keeps the clean permission set that removed the accessibility service and sensitive permissions that triggered the warning. Uninstall the blocked version, reboot the TV and reinstall the arm64 or universal APK. On Samsung, check Auto Blocker; on Android 16, check Advanced protection. The <a href="{{base}}android-tv/">Android TV guide</a> lists the remaining workarounds.</p>
+    <h3>Play Protect blocks Artemis TV on my TV</h3>
+    <p>The TV build inherits the clean permission set from Artemis 1.0.2 and later. Uninstall the blocked version, reboot the TV and reinstall the universal or 32-bit TV APK. On Samsung, check Auto Blocker; on Android 16, check Advanced protection. The <a href="{{base}}android-tv/">Artemis TV guide</a> lists the remaining workarounds.</p>
   </div>
 
   <div class="faq-item">
@@ -66,8 +66,8 @@
   </div>
 
   <div class="faq-item">
-    <h3>What is Artemis TV?</h3>
-    <p>Artemis TV is a separate Android TV edition of Artemis 2026: D-pad-first interface, Leanback banner, a TV-only manifest and the Amlogic HEVC workaround. It uses a different package, so it can be installed next to the mobile app. <a href="https://github.com/leonidas10009/artemis_android_tv/releases">Download Artemis TV</a>.</p>
+    <h3>What is the difference between Artemis 2026 and Artemis TV?</h3>
+    <p>Artemis 2026 is the Android client for phones and tablets; it can also run on Android TV. Artemis TV is a separate Android TV/Google TV edition with a D-pad-first interface, Leanback banner and the Amlogic HEVC fix. They use different package names, so both can be installed side by side and keep separate pairings. <a href="{{base}}artemis-2026-android/">Artemis 2026 for Android</a> · <a href="{{base}}android-tv/">Artemis TV</a>.</p>
   </div>
 
   <div class="faq-item">
@@ -142,8 +142,8 @@
       },
       {
         "@type": "Question",
-        "name": "What is Artemis TV?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Artemis TV is a separate Android TV edition of Artemis 2026 with a D-pad-first interface, Leanback banner and the Amlogic HEVC workaround. It uses its own package name and can be installed next to the mobile app." }
+        "name": "What is the difference between Artemis 2026 and Artemis TV?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Artemis 2026 is the Android client for phones and tablets; it can also run on Android TV. Artemis TV is a separate Android TV/Google TV edition with a D-pad-first interface, Leanback banner and the Amlogic HEVC fix. They use different package names, so both can be installed side by side." }
       }
     ]
   }

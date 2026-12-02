@@ -1,0 +1,117 @@
+<section class="page-head">
+  <p class="eyebrow">Client · Android phone &amp; tablet</p>
+  <h1>Artemis 2026 on Android phones and tablets</h1>
+  <p class="lead">Artemis 2026 is the Android client for Apollo 2026 and Sunshine. It streams your PC to a phone or tablet with AV1 and HDR, virtual display control, clipboard sync and remote power actions. For Android TV and Google TV, use <a href="{{base}}android-tv/">Artemis TV</a>.</p>
+</section>
+
+<section class="article">
+  <aside class="callout tip">
+    <p><strong>Which app do I need?</strong> Phone or tablet → Artemis 2026 (this page). Android TV or Google TV → <a href="{{base}}android-tv/">Artemis TV</a>, the TV-first build with a D-pad interface and the Amlogic HEVC fix.</p>
+  </aside>
+
+  <h2>Which APK do I need?</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>APK</th><th>Use it for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Artemis-1.0.7-universal.apk</code></td><td><strong>Recommended if you are unsure about the ABI.</strong> Includes arm64-v8a and armeabi-v7a.</td></tr>
+        <tr><td><code>Artemis-1.0.7-arm64-v8a.apk</code></td><td>Most phones and tablets from the last few years.</td></tr>
+        <tr><td><code>Artemis-1.0.7-armeabi-v7a.apk</code></td><td>Older 32-bit phones and tablets.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-universal.apk</code></td><td>Same ARM coverage without the 3D profile. Smaller download.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-arm64-v8a.apk</code></td><td>64-bit ARM devices without the 3D profile.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-armeabi-v7a.apk</code></td><td>32-bit ARM devices without the 3D profile.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Download from <a href="https://github.com/leonidas10009/Artemis-2026/releases">Artemis 2026 releases</a>. The release includes <code>SHA256SUMS.txt</code> with the hash of every APK. Artemis 2026 is ARM-only: there are no x86 or x86_64 builds. Current version: <strong>1.0.7</strong>.</p>
+
+  <h2>Install on a phone or tablet</h2>
+  <ol class="steps">
+    <li>
+      <h3>Download the APK</h3>
+      <p>Open the release page on the device and download the universal APK or the one that matches its architecture. If you download it on a computer, copy it to the phone afterwards.</p>
+    </li>
+    <li>
+      <h3>Allow installs from this source</h3>
+      <p>Android blocks APKs from browsers and file managers by default. When prompted, open <strong>Settings → Apps → Special app access → Install unknown apps</strong> and allow the app you are using to open the file. The exact path varies by manufacturer.</p>
+    </li>
+    <li>
+      <h3>Install and open Artemis</h3>
+      <p>Open the downloaded file and confirm the install. If Play Protect shows a warning, see the note below. The app does not need root or a Google account.</p>
+    </li>
+    <li>
+      <h3>Find your PC</h3>
+      <p>Both devices must be on the same network. Artemis scans for Apollo and Moonlight-compatible hosts automatically. If discovery fails, add the host by IP address.</p>
+    </li>
+    <li>
+      <h3>Pair</h3>
+      <p>Start pairing in Artemis, then approve the PIN in the Apollo Web UI under <strong>PIN</strong>. Artemis also supports OTP/QR pairing.</p>
+    </li>
+  </ol>
+
+  <aside class="callout note">
+    <p><strong>Play Protect warning.</strong> The warning comes from Play Protect, not from the APK signature. Artemis 1.0.2 removed the accessibility service that used to trigger it, and 1.0.7 keeps the clean permission set. If the install is blocked, uninstall the old version, reboot the device and try the universal APK. On Samsung, check <strong>Auto Blocker</strong>; on Android 16, check <strong>Advanced protection</strong>.</p>
+  </aside>
+
+  <h2>Apollo-specific features</h2>
+  <div class="grid grid-2">
+    <article class="card">
+      <h3>Virtual display control</h3>
+      <p>Start a stream on a virtual display and switch modes from the phone without touching the host.</p>
+    </article>
+    <article class="card">
+      <h3>Remote power</h3>
+      <p>Shut down, restart or cancel a pending shutdown from the PC page. Requires Apollo 1.0.1 or later and the <code>server_cmd</code> permission.</p>
+    </article>
+    <article class="card">
+      <h3>Clipboard sync</h3>
+      <p>Copy text between the phone and the host when the permission is granted.</p>
+    </article>
+    <article class="card">
+      <h3>App actions</h3>
+      <p>Start, resume, close, hide or export an app as an <code>.art</code> launcher file for emulator frontends.</p>
+    </article>
+  </div>
+
+  <h2>Phone, tablet or TV?</h2>
+  <p>Artemis 2026 can also be installed on Android TV, but the TV experience is better with <a href="{{base}}android-tv/">Artemis TV</a>: D-pad navigation, Leanback banner, TV-sized dialogs and the Amlogic HEVC black-screen fix. The two apps use different packages, so they can coexist and keep separate pairings.</p>
+
+  <aside class="callout tip">
+    <p><strong>Best results on a phone or tablet:</strong> use 5 GHz Wi-Fi or Ethernet on the host, a Wi-Fi 6 network if possible, and enable HDR on both sides if the screen supports it. See <a href="{{base}}hdr-virtual-display/">HDR and virtual display</a>.</p>
+  </aside>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>Android 5.0 (API 21) or newer, ARM only.</li>
+    <li>Apollo 2026 on the host, or a Sunshine host for the standard Moonlight features.</li>
+    <li>Host and client on the same local network for discovery and pairing.</li>
+    <li>A Bluetooth or USB gamepad is optional; touch controls are available.</li>
+  </ul>
+
+  <p class="small muted">Related: <a href="{{base}}android-tv/">Artemis TV for Android TV</a> · <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic black screen fix</a> · <a href="{{base}}install-windows/">Install Apollo 2026 on Windows</a> · <a href="{{base}}faq/">FAQ and troubleshooting</a></p>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Artemis 2026",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Android game streaming client",
+  "operatingSystem": "Android 5.0+",
+  "softwareVersion": "1.0.7",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "codeRepository": "https://github.com/leonidas10009/Artemis-2026",
+  "downloadUrl": "https://github.com/leonidas10009/Artemis-2026/releases",
+  "url": "https://leonidas10009.github.io/apollo-2026-docs/artemis-2026-android/",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isBasedOn": "https://github.com/ClassicOldSong/moonlight-android"
+}
+</script>

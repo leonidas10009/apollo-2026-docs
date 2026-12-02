@@ -1,35 +1,33 @@
 <section class="page-head">
-  <p class="eyebrow">Client · Android TV</p>
-  <h1>Stream your PC to Android TV with Artemis 2026</h1>
-  <p class="lead">Artemis 2026 is the Android client built for Apollo 2026. It includes a leanback launcher for Android TV and Google TV, works with a remote or gamepad, and adds Apollo-specific controls such as virtual display switching and remote power actions. For a TV-first build with the Amlogic HEVC fix, use <a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a>.</p>
+  <p class="eyebrow">Client · Android TV &amp; Google TV</p>
+  <h1>Artemis TV: the Android TV client for Apollo 2026</h1>
+  <p class="lead">Artemis TV is the TV-first edition of Artemis 2026. It adds D-pad navigation, a Leanback launcher, TV-sized dialogs and a tested Amlogic HEVC fix. It uses its own package, so it can be installed next to the phone and tablet app.</p>
 </section>
 
 <section class="article">
   <aside class="callout note">
-    <p><strong>Unofficial fork.</strong> Artemis 2026 is based on Artemis / Moonlight Noir and Moonlight. It is not affiliated with ClassicOldSong, Moonlight Stream or LizardByte. The package name is different from the official Artemis app, so both can be installed side by side without sharing pairings.</p>
+    <p><strong>Unofficial fork.</strong> Artemis TV is based on Artemis 2026 and Moonlight. It is not affiliated with ClassicOldSong, Moonlight Stream, LizardByte or Google. GPL-3.0.</p>
   </aside>
 
   <aside class="callout tip">
-    <p><strong>On a Xiaomi Mi Box, Onn 4K or another Amlogic box?</strong> If HEVC shows a black screen or about 1 fps, use the <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic HEVC fix</a> or the dedicated <strong>Artemis TV</strong> build below.</p>
+    <p><strong>Using a phone or tablet?</strong> This page is for Android TV and Google TV. For phones and tablets, use <a href="{{base}}artemis-2026-android/">Artemis 2026 for Android</a>.</p>
   </aside>
 
   <h2>Which APK do I need?</h2>
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>APK</th><th>Use it for</th></tr>
+        <tr><th>TV APK</th><th>Use it for</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>Artemis-1.0.7-universal.apk</code></td><td><strong>Recommended if you are unsure about the ABI.</strong> Includes arm64-v8a and armeabi-v7a.</td></tr>
-        <tr><td><code>Artemis-1.0.7-arm64-v8a.apk</code></td><td>Most Android TV boxes, Google TV devices, phones and tablets from the last few years.</td></tr>
-        <tr><td><code>Artemis-1.0.7-armeabi-v7a.apk</code></td><td>Older 32-bit TVs and boxes.</td></tr>
-        <tr><td><code>Artemis-1.0.7-lite-universal.apk</code></td><td>Same ARM coverage without the 3D profile. Smaller download.</td></tr>
-        <tr><td><code>Artemis-1.0.7-lite-arm64-v8a.apk</code></td><td>64-bit ARM devices without the 3D profile.</td></tr>
-        <tr><td><code>Artemis-1.0.7-lite-armeabi-v7a.apk</code></td><td>32-bit ARM devices without the 3D profile.</td></tr>
+        <tr><td><code>artemis-tv.apk</code></td><td>ARM64 TVs and boxes. Requires Leanback support.</td></tr>
+        <tr><td><code>artemis-tv-universal.apk</code></td><td><strong>Recommended if the standard APK is rejected.</strong> Includes ARM64 and 32-bit ARM; Leanback is not mandatory.</td></tr>
+        <tr><td><code>artemis-tv-armeabi-v7a.apk</code></td><td>Older 32-bit TVs and boxes.</td></tr>
+        <tr><td><code>artemis-tv-debug.apk</code></td><td>Debug build for logs. Do not use it for normal playback.</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted">Download from <a href="https://github.com/leonidas10009/Artemis-2026/releases">Artemis 2026 releases</a>. The release includes <code>SHA256SUMS.txt</code> with the hash of every APK. Artemis 2026 is ARM-only: there are no x86 or x86_64 builds.</p>
+  <p class="small muted">Download from <a href="https://github.com/leonidas10009/artemis_android_tv/releases">Artemis TV releases</a>. The release includes <code>SHA256SUMS.txt</code> with the hash of every APK. Current version: <strong>1.0.4-TV</strong>.</p>
 
   <h2>Install on Android TV or Google TV</h2>
   <ol class="steps">
@@ -43,61 +41,77 @@
       <ul>
         <li>Install <strong>Downloader</strong> from the Play Store and enter the release URL, or a short link you create yourself.</li>
         <li>Copy the APK to a USB drive and open it with a file manager.</li>
-        <li>Use <code>adb install Artemis-1.0.7-arm64-v8a.apk</code> from a computer on the same network.</li>
+        <li>Use <code>adb install -r artemis-tv-universal.apk</code> from a computer on the same network.</li>
       </ul>
     </li>
     <li>
-      <h3>Install and open Artemis</h3>
-      <p>The app appears in the leanback launcher. It does not require a touchscreen; the TV remote and gamepads work for navigation.</p>
+      <h3>Install and open Artemis TV</h3>
+      <p>The app appears in the Leanback launcher. It uses the package <code>com.leonidas10009.artemis2026.tv</code>, so it can coexist with the mobile Artemis app. Pairings and settings are separate.</p>
     </li>
     <li>
       <h3>Find your PC</h3>
-      <p>Both devices must be on the same network. Artemis scans for Apollo and Moonlight-compatible hosts automatically. If discovery fails, add the host by IP address.</p>
+      <p>Both devices must be on the same network. Artemis TV scans for Apollo and Moonlight-compatible hosts automatically. If discovery fails, add the host by IP address.</p>
     </li>
     <li>
       <h3>Pair</h3>
-      <p>Start pairing in Artemis, then approve the PIN in the Apollo Web UI under <strong>PIN</strong>. Artemis also supports OTP/QR pairing, which avoids typing a code with the TV remote.</p>
+      <p>Start pairing in Artemis TV, then approve the PIN in the Apollo Web UI under <strong>PIN</strong>. Artemis TV also supports OTP/QR pairing, which avoids typing a code with the TV remote.</p>
     </li>
   </ol>
 
-  <h2>Artemis TV: a dedicated Android TV edition</h2>
-  <p>Artemis TV is a separate build for televisions and boxes. The standard build requires Leanback; the compatibility APKs do not. It uses a D-pad-first interface, adds a TV banner and keeps the same streaming engine as Artemis 2026. It also includes the Amlogic HEVC workaround that fixes the black screen on Xiaomi and Onn devices.</p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>TV APK</th><th>Use it for</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>artemis-tv.apk</code></td><td>ARM64 TVs and boxes. Requires Leanback support.</td></tr>
-        <tr><td><code>artemis-tv-universal.apk</code></td><td>ARM64 and 32-bit ARM; Leanback is not mandatory. Best fallback if the standard APK is rejected.</td></tr>
-        <tr><td><code>artemis-tv-armeabi-v7a.apk</code></td><td>Older 32-bit TVs and boxes.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Download from <a href="https://github.com/leonidas10009/artemis_android_tv/releases">Artemis TV releases</a>. The TV app uses a separate package, so it can coexist with the mobile app. Read the <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic HEVC fix</a> for tested devices, limitations and the H.264 fallback.</p>
-
   <h2>Play Protect blocks the install</h2>
-  <p>Android may show <em>"App blocked to protect your device"</em> when installing an APK from a browser, messenger or file manager. The warning comes from Play Protect, not from the APK signature. Artemis 1.0.2 removed the accessibility service that used to trigger it, and 1.0.7 keeps the clean permission set.</p>
+  <p>Android may show <em>“App blocked to protect your device”</em> when installing an APK from a browser, messenger or file manager. The warning comes from Play Protect, not from the APK signature. The TV build inherits the clean permission set from Artemis 1.0.2 and later.</p>
   <ul>
-    <li>Uninstall the blocked version, reboot the TV and install <code>Artemis-1.0.7-arm64-v8a.apk</code> or the universal APK.</li>
+    <li>Uninstall the blocked version, reboot the TV and install <code>artemis-tv-universal.apk</code> or <code>artemis-tv-armeabi-v7a.apk</code>.</li>
     <li>On Samsung devices, check <strong>Auto Blocker</strong>. On Android 16, check <strong>Advanced protection</strong>.</li>
     <li>As a last resort, temporarily disable <strong>Play Store → Profile → Play Protect → Scan apps with Play Protect</strong>, install, then re-enable it.</li>
     <li>Installing over ADB with <code>verifier_verify_adb_installs=0</code> also works; restore the setting afterwards.</li>
   </ul>
 
+  <h2>What makes it TV-first</h2>
+  <div class="grid grid-2">
+    <article class="card">
+      <h3>D-pad navigation</h3>
+      <p>Every card, toolbar and button has a visible focus state. The whole app is usable with a TV remote; no touchscreen is required.</p>
+    </article>
+    <article class="card">
+      <h3>Leanback launcher</h3>
+      <p>A TV banner and a Leanback entry put Artemis TV on the Android TV home screen. The compatibility APKs relax the Leanback requirement for sideloading.</p>
+    </article>
+    <article class="card">
+      <h3>TV-sized dialogs</h3>
+      <p>PC actions and app actions use focusable native dialogs instead of touch bottom sheets. Hold OK, Menu or Y to open the options for the focused item.</p>
+    </article>
+    <article class="card">
+      <h3>1080p60 by default</h3>
+      <p>New installations start at 1080p60, a sensible default for most TVs and boxes. You can raise it when the panel, decoder and network support it.</p>
+    </article>
+    <article class="card">
+      <h3>HDMI-CEC OK button</h3>
+      <p>The game activity handles the OK/Select command from HDMI-CEC, so TV remotes that send CEC keys can confirm actions.</p>
+    </article>
+    <article class="card">
+      <h3>Safe overscan</h3>
+      <p>A 24 dp safe margin and 10-foot typography keep text and controls away from the edges on TVs that overscan the picture.</p>
+    </article>
+  </div>
+
+  <h2>Amlogic HEVC black screen</h2>
+  <p>From <strong>1.0.2-TV</strong>, Artemis TV skips the MediaCodec low-latency flags for <code>c2.amlogic.hevc.decoder</code>. On a Xiaomi TV Box S (2nd gen), HEVC played smoothly with <code>artemis-tv-universal.apk</code>; 1.0.3-TV installed and worked normally; 1.0.4-TV is a menu change that keeps the same video pipeline and is pending physical verification.</p>
+  <p>If another Amlogic box still shows a black screen, open <strong>Settings → Change codec settings → Prefer H.264</strong>. The full procedure, tested devices and limits are in the <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic HEVC fix</a>.</p>
+
   <h2>Apollo-specific features</h2>
   <div class="grid grid-2">
     <article class="card">
       <h3>Virtual display control</h3>
-      <p>Start a stream on a virtual display and switch modes from the client without touching the host.</p>
+      <p>Start a stream on a virtual display and switch modes from the TV without touching the host.</p>
     </article>
     <article class="card">
       <h3>Remote power</h3>
-      <p>Shut down, restart or cancel a pending shutdown from the PC page. Requires Apollo 1.0.1 or later and the <code>server_cmd</code> permission for that client.</p>
+      <p>Shut down, restart or cancel a pending shutdown from the PC page. Requires Apollo 1.0.1 or later and the <code>server_cmd</code> permission.</p>
     </article>
     <article class="card">
       <h3>Clipboard sync</h3>
-      <p>Copy text between the client and the host when the permission is granted.</p>
+      <p>Copy text between the TV and the host when the permission is granted.</p>
     </article>
     <article class="card">
       <h3>App actions</h3>
@@ -111,10 +125,34 @@
 
   <h2>Requirements</h2>
   <ul>
-    <li>Android 5.0 (API 21) or newer; Android TV devices usually ship Android 8.0 or later.</li>
+    <li>Android TV, Google TV or Fire TV with Android 5.0 (API 21) or newer.</li>
     <li>Apollo 2026 on the host, or a Sunshine host for the standard Moonlight features.</li>
     <li>Host and client on the same local network for discovery and pairing.</li>
+    <li>A TV remote, gamepad or keyboard. No touchscreen is required.</li>
   </ul>
 
-  <p class="small muted">Related: <a href="{{base}}install-windows/">Install Apollo 2026 on Windows</a> · <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic black screen fix</a> · <a href="{{base}}faq/">FAQ and troubleshooting</a></p>
+  <p class="small muted">Related: <a href="{{base}}artemis-2026-android/">Artemis 2026 for phones and tablets</a> · <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic black screen fix</a> · <a href="{{base}}install-windows/">Install Apollo 2026 on Windows</a> · <a href="{{base}}faq/">FAQ and troubleshooting</a></p>
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Artemis TV",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Android TV game streaming client",
+  "operatingSystem": "Android TV, Google TV, Fire TV (Android 5.0+)",
+  "softwareVersion": "1.0.4-TV",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "codeRepository": "https://github.com/leonidas10009/artemis_android_tv",
+  "downloadUrl": "https://github.com/leonidas10009/artemis_android_tv/releases",
+  "url": "https://leonidas10009.github.io/apollo-2026-docs/android-tv/",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isBasedOn": "https://github.com/leonidas10009/Artemis-2026"
+}
+</script>

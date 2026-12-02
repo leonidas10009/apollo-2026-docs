@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artemis 2026 para Android móvil y tablet — APK y guía</title>
+  <meta name="description" content="Instala Artemis 2026 en un móvil o tablet Android: variantes de APK, requisitos, emparejamiento con Apollo 2026 y funciones específicas. Para TV, usa Artemis TV.">
+  <link rel="canonical" href="https://leonidas10009.github.io/apollo-2026-docs/es/artemis-2026-android/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="Leonidas">
+  <meta name="theme-color" content="#080b10">
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://leonidas10009.github.io/apollo-2026-docs/artemis-2026-android/">
+  <link rel="alternate" hreflang="es" href="https://leonidas10009.github.io/apollo-2026-docs/es/artemis-2026-android/">
+  <link rel="alternate" hreflang="x-default" href="https://leonidas10009.github.io/apollo-2026-docs/artemis-2026-android/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apollo 2026 Documentation">
+  <meta property="og:title" content="Artemis 2026 para Android móvil y tablet — APK y guía">
+  <meta property="og:description" content="Instala Artemis 2026 en un móvil o tablet Android: variantes de APK, requisitos, emparejamiento con Apollo 2026 y funciones específicas. Para TV, usa Artemis TV.">
+  <meta property="og:url" content="https://leonidas10009.github.io/apollo-2026-docs/es/artemis-2026-android/">
+  <meta property="og:image" content="https://leonidas10009.github.io/apollo-2026-docs/assets/og-apollo-2026.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Apollo 2026 — self-hosted game streaming host">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Artemis 2026 para Android móvil y tablet — APK y guía">
+  <meta name="twitter:description" content="Instala Artemis 2026 en un móvil o tablet Android: variantes de APK, requisitos, emparejamiento con Apollo 2026 y funciones específicas. Para TV, usa Artemis TV.">
+  <meta name="twitter:image" content="https://leonidas10009.github.io/apollo-2026-docs/assets/og-apollo-2026.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apollo 2026 Documentation","url":"https://leonidas10009.github.io/apollo-2026-docs/","inLanguage":"es","publisher":{"@type":"Person","name":"Leonidas","url":"https://github.com/leonidas10009"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://leonidas10009.github.io/apollo-2026-docs/es/"},{"@type":"ListItem","position":2,"name":"Artemis 2026 para Android","item":"https://leonidas10009.github.io/apollo-2026-docs/es/artemis-2026-android/"}]}]</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../es/" aria-label="Apollo 2026 — inicio">
+        <img src="../../assets/logo.png" alt="" width="36" height="36">
+        <span>Apollo 2026 <small>docs</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../../es/instalar-windows/">Instalar</a>
+        <a href="../../es/hdr-pantalla-virtual/">HDR y pantalla virtual</a>
+        <a href="../../es/artemis-2026-android/" class="is-active" aria-current="page">Android</a>
+        <a href="../../es/android-tv/">Android TV</a>
+        <a href="../../es/vs-sunshine/">vs Sunshine</a>
+        <a href="../../es/faq/">FAQ</a>
+      </nav>
+      <a class="lang-switch" href="../../artemis-2026-android/" hreflang="en" lang="en" title="Switch to English">English</a>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+        <a href="../../es/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Artemis 2026 para Android</span>
+      </nav>
+    <section class="page-head">
+  <p class="eyebrow">Cliente · Android móvil y tablet</p>
+  <h1>Artemis 2026 en móviles y tablets Android</h1>
+  <p class="lead">Artemis 2026 es el cliente Android para Apollo 2026 y Sunshine. Lleva tu PC a un móvil o tablet con AV1 y HDR, control de pantalla virtual, portapapeles y energía remota. Para Android TV y Google TV, usa <a href="../../es/android-tv/">Artemis TV</a>.</p>
+</section>
+
+<section class="article">
+  <aside class="callout tip">
+    <p><strong>¿Qué app necesito?</strong> Móvil o tablet → Artemis 2026 (esta página). Android TV o Google TV → <a href="../../es/android-tv/">Artemis TV</a>, la edición para TV con interfaz D-pad y el arreglo HEVC de Amlogic.</p>
+  </aside>
+
+  <h2>¿Qué APK necesito?</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>APK</th><th>Para qué sirve</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Artemis-1.0.7-universal.apk</code></td><td><strong>Recomendado si dudas de la ABI.</strong> Incluye arm64-v8a y armeabi-v7a.</td></tr>
+        <tr><td><code>Artemis-1.0.7-arm64-v8a.apk</code></td><td>La mayoría de móviles y tablets de los últimos años.</td></tr>
+        <tr><td><code>Artemis-1.0.7-armeabi-v7a.apk</code></td><td>Móviles y tablets antiguos de 32 bits.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-universal.apk</code></td><td>Misma cobertura ARM sin el perfil 3D. Descarga más pequeña.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-arm64-v8a.apk</code></td><td>Dispositivos ARM de 64 bits sin el perfil 3D.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-armeabi-v7a.apk</code></td><td>Dispositivos ARM de 32 bits sin el perfil 3D.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Descarga desde <a href="https://github.com/leonidas10009/Artemis-2026/releases">releases de Artemis 2026</a>. La release incluye <code>SHA256SUMS.txt</code> con el hash de cada APK. Artemis 2026 es solo ARM: no hay builds x86 ni x86_64. Versión actual: <strong>1.0.7</strong>.</p>
+
+  <h2>Instalar en un móvil o tablet</h2>
+  <ol class="steps">
+    <li>
+      <h3>Descarga el APK</h3>
+      <p>Abre la página de release en el dispositivo y descarga el APK universal o el que corresponda a su arquitectura. Si lo descargas en un ordenador, cópialo al móvil después.</p>
+    </li>
+    <li>
+      <h3>Permite instalar desde ese origen</h3>
+      <p>Android bloquea por defecto los APK de navegadores y gestores de archivos. Cuando lo pida, abre <strong>Ajustes → Aplicaciones → Acceso especial → Instalar apps desconocidas</strong> y permite la app con la que abrirás el archivo. La ruta exacta cambia según el fabricante.</p>
+    </li>
+    <li>
+      <h3>Instala y abre Artemis</h3>
+      <p>Abre el archivo descargado y confirma la instalación. Si Play Protect muestra un aviso, consulta la nota de abajo. La app no necesita root ni una cuenta de Google.</p>
+    </li>
+    <li>
+      <h3>Encuentra tu PC</h3>
+      <p>Ambos dispositivos deben estar en la misma red. Artemis busca automáticamente hosts Apollo y compatibles con Moonlight. Si el descubrimiento falla, añade el host por dirección IP.</p>
+    </li>
+    <li>
+      <h3>Empareja</h3>
+      <p>Inicia el emparejamiento en Artemis y aprueba el PIN en la Web UI de Apollo, en <strong>PIN</strong>. Artemis también admite emparejamiento OTP/QR.</p>
+    </li>
+  </ol>
+
+  <aside class="callout note">
+    <p><strong>Aviso de Play Protect.</strong> El aviso lo genera Play Protect, no la firma del APK. Artemis 1.0.2 eliminó el servicio de accesibilidad que lo provocaba y 1.0.7 mantiene el conjunto de permisos limpio. Si la instalación se bloquea, desinstala la versión anterior, reinicia el dispositivo y prueba el APK universal. En Samsung, revisa <strong>Auto Blocker</strong>; en Android 16, <strong>Protección avanzada</strong>.</p>
+  </aside>
+
+  <h2>Funciones específicas de Apollo</h2>
+  <div class="grid grid-2">
+    <article class="card">
+      <h3>Control de pantalla virtual</h3>
+      <p>Inicia una sesión en una pantalla virtual y cambia de modo desde el móvil sin tocar el host.</p>
+    </article>
+    <article class="card">
+      <h3>Energía remota</h3>
+      <p>Apaga, reinicia o cancela un apagado pendiente desde la página del PC. Requiere Apollo 1.0.1 o posterior y el permiso <code>server_cmd</code>.</p>
+    </article>
+    <article class="card">
+      <h3>Portapapeles</h3>
+      <p>Copia texto entre el móvil y el host cuando se concede el permiso.</p>
+    </article>
+    <article class="card">
+      <h3>Acciones de apps</h3>
+      <p>Inicia, reanuda, cierra, oculta o exporta una app como archivo <code>.art</code> para frontends de emuladores.</p>
+    </article>
+  </div>
+
+  <h2>¿Móvil, tablet o TV?</h2>
+  <p>Artemis 2026 también se puede instalar en Android TV, pero la experiencia en televisión es mejor con <a href="../../es/android-tv/">Artemis TV</a>: navegación D-pad, banner Leanback, diálogos adaptados a TV y el arreglo de pantalla negra HEVC de Amlogic. Las dos apps usan paquetes distintos, así que pueden convivir y mantener emparejamientos separados.</p>
+
+  <aside class="callout tip">
+    <p><strong>Mejor resultado en móvil o tablet:</strong> usa Wi-Fi de 5 GHz o Ethernet en el host, una red Wi-Fi 6 si es posible y activa HDR en ambos lados si la pantalla lo soporta. Consulta <a href="../../es/hdr-pantalla-virtual/">HDR y pantalla virtual</a>.</p>
+  </aside>
+
+  <h2>Requisitos</h2>
+  <ul>
+    <li>Android 5.0 (API 21) o superior, solo ARM.</li>
+    <li>Apollo 2026 en el host, o un host Sunshine para las funciones estándar de Moonlight.</li>
+    <li>Host y cliente en la misma red local para descubrimiento y emparejamiento.</li>
+    <li>Gamepad Bluetooth o USB opcional; hay controles táctiles.</li>
+  </ul>
+
+  <p class="small muted">Relacionado: <a href="../../es/android-tv/">Artemis TV para Android TV</a> · <a href="../../es/moonlight-amlogic-pantalla-negra/">pantalla negra en Amlogic</a> · <a href="../../es/instalar-windows/">instalar Apollo 2026 en Windows</a> · <a href="../../es/faq/">preguntas frecuentes</a></p>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Artemis 2026",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Android game streaming client",
+  "operatingSystem": "Android 5.0+",
+  "softwareVersion": "1.0.7",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "codeRepository": "https://github.com/leonidas10009/Artemis-2026",
+  "downloadUrl": "https://github.com/leonidas10009/Artemis-2026/releases",
+  "url": "https://leonidas10009.github.io/apollo-2026-docs/es/artemis-2026-android/",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "isBasedOn": "https://github.com/ClassicOldSong/moonlight-android"
+}
+</script>
+
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Apollo 2026</p>
+          <p class="footer-copy">Streaming de juegos autoalojado, de baja latencia, con pantalla virtual HDR para Windows y Linux.</p>
+        </div>
+        <div>
+          <h2>Documentación</h2>
+          <ul>
+            <li><a href="../../es/instalar-windows/">Instalar en Windows</a></li>
+            <li><a href="../../es/hdr-pantalla-virtual/">HDR y pantalla virtual</a></li>
+            <li><a href="../../es/android-tv/">Android TV</a></li>
+            <li><a href="../../es/faq/">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <ul>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026">Apollo 2026</a></li>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026/releases">Releases</a></li>
+            <li><a href="https://github.com/leonidas10009/Artemis-2026">Artemis 2026</a></li>
+            <li><a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a></li>
+            <li><a href="https://buymeacoffee.com/leonidas10009">Apoyar el proyecto</a></li>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026/issues">Issues</a></li>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026/blob/main/LICENSE">GPL-3.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer">Apollo 2026 es un fork independiente y no oficial del ecosistema Apollo / Sunshine / Moonlight. No está afiliado a ClassicOldSong, LizardByte ni Moonlight Stream. Todo el crédito a sus autores originales.</p>
+      <p class="footer-meta">Documentación actualizada 2026-12-02 · Apollo 2026 1.0.2 · Artemis 2026 1.0.7 · Artemis TV 1.0.4-TV</p>
+    </div>
+  </footer>
+</body>
+</html>
