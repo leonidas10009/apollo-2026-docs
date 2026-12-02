@@ -115,7 +115,17 @@
 
   <div class="faq-item">
     <h3>Play Protect blocks Artemis 2026 on my TV</h3>
-    <p>The 1.0.3 APK no longer declares the accessibility service or sensitive permissions that triggered the warning. Uninstall the blocked version, reboot the TV and reinstall the arm64 or universal APK. On Samsung, check Auto Blocker; on Android 16, check Advanced protection. The <a href="../android-tv/">Android TV guide</a> lists the remaining workarounds.</p>
+    <p>The 1.0.7 APK keeps the clean permission set that removed the accessibility service and sensitive permissions that triggered the warning. Uninstall the blocked version, reboot the TV and reinstall the arm64 or universal APK. On Samsung, check Auto Blocker; on Android 16, check Advanced protection. The <a href="../android-tv/">Android TV guide</a> lists the remaining workarounds.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Why do Moonlight or Artemis show a black screen on my Xiaomi or Onn TV box?</h3>
+    <p>On Amlogic devices, the HEVC decoder can fail with a black screen or about 1 fps when MediaCodec low-latency is enabled. Use <a href="../moonlight-amlogic-hevc-black-screen/">Artemis TV 1.0.2 or newer</a>, which skips those flags for <code>c2.amlogic.hevc.decoder</code>, or set the client to prefer H.264. The guide lists the tested devices and limits.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What is Artemis TV?</h3>
+    <p>Artemis TV is a separate Android TV edition of Artemis 2026: D-pad-first interface, Leanback banner, a TV-only manifest and the Amlogic HEVC workaround. It uses a different package, so it can be installed next to the mobile app. <a href="https://github.com/leonidas10009/artemis_android_tv/releases">Download Artemis TV</a>.</p>
   </div>
 
   <div class="faq-item">
@@ -182,6 +192,16 @@
         "@type": "Question",
         "name": "Does Apollo 2026 run on Linux?",
         "acceptedAnswer": { "@type": "Answer", "text": "The codebase supports Linux, but the current fork publishes Windows x64 builds only. Linux users must build from source. The SudoVDA virtual display is Windows-only." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do Moonlight or Artemis show a black screen on Amlogic TV boxes?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The Amlogic HEVC decoder can fail with a black screen or about 1 fps when MediaCodec low-latency is enabled. Artemis TV 1.0.2 or newer skips those flags for c2.amlogic.hevc.decoder; alternatively, set the client to prefer H.264." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Artemis TV?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Artemis TV is a separate Android TV edition of Artemis 2026 with a D-pad-first interface, Leanback banner and the Amlogic HEVC workaround. It uses its own package name and can be installed next to the mobile app." }
       }
     ]
   }
@@ -215,13 +235,14 @@
             <li><a href="https://github.com/leonidas10009/Apollo_2026">Apollo 2026</a></li>
             <li><a href="https://github.com/leonidas10009/Apollo_2026/releases">Releases</a></li>
             <li><a href="https://github.com/leonidas10009/Artemis-2026">Artemis 2026</a></li>
+            <li><a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a></li>
             <li><a href="https://github.com/leonidas10009/Apollo_2026/issues">Issues</a></li>
             <li><a href="https://github.com/leonidas10009/Apollo_2026/blob/main/LICENSE">GPL-3.0</a></li>
           </ul>
         </div>
       </div>
       <p class="disclaimer">Apollo 2026 is an independent, unofficial fork in the Apollo / Sunshine / Moonlight ecosystem. It is not affiliated with ClassicOldSong, LizardByte or Moonlight Stream. All credit to the original authors.</p>
-      <p class="footer-meta">Documentation updated 2026-11-24 · Apollo 2026 1.0.2 · Artemis 2026 1.0.3</p>
+      <p class="footer-meta">Documentation updated 2026-12-02 · Apollo 2026 1.0.2 · Artemis 2026 1.0.7 · Artemis TV 1.0.4-TV</p>
     </div>
   </footer>
 </body>

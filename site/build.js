@@ -14,12 +14,15 @@ const SITE = {
   license: 'https://github.com/leonidas10009/Apollo_2026/blob/main/LICENSE',
   artemis: 'https://github.com/leonidas10009/Artemis-2026',
   artemisReleases: 'https://github.com/leonidas10009/Artemis-2026/releases',
+  artemisTv: 'https://github.com/leonidas10009/artemis_android_tv',
+  artemisTvReleases: 'https://github.com/leonidas10009/artemis_android_tv/releases',
   artemisPc: 'https://github.com/leonidas10009/Artemis-pc',
   input: 'https://github.com/leonidas10009/apollo_input',
   profile: 'https://github.com/leonidas10009',
   version: '1.0.2',
-  artemisVersion: '1.0.3',
-  updated: '2026-11-24',
+  artemisVersion: '1.0.7',
+  artemisTvVersion: '1.0.4-TV',
+  updated: '2026-12-02',
 };
 
 const NAV = {
@@ -47,7 +50,7 @@ const PAGES = [
     nav: 'home',
     title: 'Apollo 2026 — Self-Hosted Game Streaming for Windows & Linux',
     description:
-      'Apollo 2026 is a self-hosted, low-latency game streaming host for Windows and Linux with HDR virtual display, Web UI and Moonlight-compatible clients.',
+      'Apollo 2026 is an independent, self-hosted game streaming host for Windows and Linux with HDR virtual display and Moonlight clients.',
     alt: '/es/',
     priority: '1.0',
     changefreq: 'weekly',
@@ -93,6 +96,19 @@ const PAGES = [
     breadcrumbs: [{ name: 'Android TV', path: '/android-tv/' }],
   },
   {
+    file: 'moonlight-amlogic-hevc-black-screen',
+    lang: 'en',
+    slug: '/moonlight-amlogic-hevc-black-screen/',
+    nav: 'android',
+    title: 'Moonlight / Artemis Black Screen on Amlogic TV Boxes — HEVC Fix',
+    description:
+      'Fix black screen or 1 fps HEVC playback on Xiaomi Mi Box, Onn 4K and other Amlogic Android TV devices with Artemis TV or H.264.',
+    alt: '/es/moonlight-amlogic-pantalla-negra/',
+    priority: '0.8',
+    changefreq: 'monthly',
+    breadcrumbs: [{ name: 'Moonlight Amlogic black screen', path: '/moonlight-amlogic-hevc-black-screen/' }],
+  },
+  {
     file: 'vs-sunshine',
     lang: 'en',
     slug: '/vs-sunshine/',
@@ -125,7 +141,7 @@ const PAGES = [
     nav: 'home',
     title: 'Apollo 2026 — Streaming de juegos autoalojado para Windows y Linux',
     description:
-      'Apollo 2026 es un host de streaming de juegos autoalojado para Windows y Linux con pantalla virtual HDR, Web UI y clientes compatibles con Moonlight.',
+      'Apollo 2026 es un host de streaming de juegos autoalojado e independiente para Windows y Linux con pantalla virtual HDR y clientes Moonlight.',
     alt: '/',
     priority: '0.9',
     changefreq: 'weekly',
@@ -169,6 +185,19 @@ const PAGES = [
     priority: '0.8',
     changefreq: 'monthly',
     breadcrumbs: [{ name: 'Android TV', path: '/es/android-tv/' }],
+  },
+  {
+    file: 'moonlight-amlogic-pantalla-negra',
+    lang: 'es',
+    slug: '/es/moonlight-amlogic-pantalla-negra/',
+    nav: 'android',
+    title: 'Moonlight / Artemis pantalla negra en TV Amlogic — arreglo HEVC',
+    description:
+      'Soluciona la pantalla negra o los 1 fps con HEVC en Xiaomi Mi Box, Onn 4K y otras TV Android Amlogic con Artemis TV o el modo H.264.',
+    alt: '/moonlight-amlogic-hevc-black-screen/',
+    priority: '0.7',
+    changefreq: 'monthly',
+    breadcrumbs: [{ name: 'Pantalla negra en TV Amlogic', path: '/es/moonlight-amlogic-pantalla-negra/' }],
   },
   {
     file: 'vs-sunshine',
@@ -364,6 +393,7 @@ function renderLayout(page, body) {
             <li><a href="${SITE.repo}">Apollo 2026</a></li>
             <li><a href="${SITE.releases}">Releases</a></li>
             <li><a href="${SITE.artemis}">Artemis 2026</a></li>
+            <li><a href="${SITE.artemisTv}">Artemis TV</a></li>
             <li><a href="${SITE.issues}">Issues</a></li>
             <li><a href="${SITE.license}">GPL-3.0</a></li>
           </ul>
@@ -372,7 +402,7 @@ function renderLayout(page, body) {
       <p class="disclaimer">${page.lang === 'es'
         ? 'Apollo 2026 es un fork independiente y no oficial del ecosistema Apollo / Sunshine / Moonlight. No está afiliado a ClassicOldSong, LizardByte ni Moonlight Stream. Todo el crédito a sus autores originales.'
         : 'Apollo 2026 is an independent, unofficial fork in the Apollo / Sunshine / Moonlight ecosystem. It is not affiliated with ClassicOldSong, LizardByte or Moonlight Stream. All credit to the original authors.'}</p>
-      <p class="footer-meta">${page.lang === 'es' ? 'Documentación actualizada' : 'Documentation updated'} ${SITE.updated} · Apollo 2026 ${SITE.version} · Artemis 2026 ${SITE.artemisVersion}</p>
+      <p class="footer-meta">${page.lang === 'es' ? 'Documentación actualizada' : 'Documentation updated'} ${SITE.updated} · Apollo 2026 ${SITE.version} · Artemis 2026 ${SITE.artemisVersion} · Artemis TV ${SITE.artemisTvVersion}</p>
     </div>
   </footer>
 </body>
@@ -432,6 +462,7 @@ Key facts:
 - License: GPL-3.0-only
 - Latest Apollo 2026 release: ${SITE.version}
 - Latest Artemis 2026 release: ${SITE.artemisVersion}
+- Latest Artemis TV release: ${SITE.artemisTvVersion}
 - Platforms: Windows (10 22H2+ / 11), Linux, macOS, FreeBSD; HDR virtual display is Windows-only at the moment
 - Not affiliated with ClassicOldSong, LizardByte or Moonlight Stream
 
@@ -440,6 +471,7 @@ Key facts:
 - [Install on Windows](${SITE.baseUrl}install-windows/)
 - [HDR and virtual display](${SITE.baseUrl}hdr-virtual-display/)
 - [Android TV with Artemis 2026](${SITE.baseUrl}android-tv/)
+- [Moonlight Amlogic black screen fix](${SITE.baseUrl}moonlight-amlogic-hevc-black-screen/)
 - [Apollo 2026 vs Sunshine](${SITE.baseUrl}vs-sunshine/)
 - [FAQ and troubleshooting](${SITE.baseUrl}faq/)
 - [Spanish documentation](${SITE.baseUrl}es/)
@@ -447,6 +479,8 @@ Key facts:
 ## Source
 - [Apollo 2026 repository](${SITE.repo})
 - [Releases](${SITE.releases})
+- [Artemis TV repository](${SITE.artemisTv})
+- [Artemis TV releases](${SITE.artemisTvReleases})
 `,
     'utf8'
   );

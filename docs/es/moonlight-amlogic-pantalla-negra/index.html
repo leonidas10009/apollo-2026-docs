@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moonlight / Artemis pantalla negra en TV Amlogic — arreglo HEVC</title>
+  <meta name="description" content="Soluciona la pantalla negra o los 1 fps con HEVC en Xiaomi Mi Box, Onn 4K y otras TV Android Amlogic con Artemis TV o el modo H.264.">
+  <link rel="canonical" href="https://leonidas10009.github.io/apollo-2026-docs/es/moonlight-amlogic-pantalla-negra/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="Leonidas">
+  <meta name="theme-color" content="#080b10">
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://leonidas10009.github.io/apollo-2026-docs/moonlight-amlogic-hevc-black-screen/">
+  <link rel="alternate" hreflang="es" href="https://leonidas10009.github.io/apollo-2026-docs/es/moonlight-amlogic-pantalla-negra/">
+  <link rel="alternate" hreflang="x-default" href="https://leonidas10009.github.io/apollo-2026-docs/moonlight-amlogic-hevc-black-screen/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apollo 2026 Documentation">
+  <meta property="og:title" content="Moonlight / Artemis pantalla negra en TV Amlogic — arreglo HEVC">
+  <meta property="og:description" content="Soluciona la pantalla negra o los 1 fps con HEVC en Xiaomi Mi Box, Onn 4K y otras TV Android Amlogic con Artemis TV o el modo H.264.">
+  <meta property="og:url" content="https://leonidas10009.github.io/apollo-2026-docs/es/moonlight-amlogic-pantalla-negra/">
+  <meta property="og:image" content="https://leonidas10009.github.io/apollo-2026-docs/assets/og-apollo-2026.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Apollo 2026 — self-hosted game streaming host">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moonlight / Artemis pantalla negra en TV Amlogic — arreglo HEVC">
+  <meta name="twitter:description" content="Soluciona la pantalla negra o los 1 fps con HEVC en Xiaomi Mi Box, Onn 4K y otras TV Android Amlogic con Artemis TV o el modo H.264.">
+  <meta name="twitter:image" content="https://leonidas10009.github.io/apollo-2026-docs/assets/og-apollo-2026.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apollo 2026 Documentation","url":"https://leonidas10009.github.io/apollo-2026-docs/","inLanguage":"es","publisher":{"@type":"Person","name":"Leonidas","url":"https://github.com/leonidas10009"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://leonidas10009.github.io/apollo-2026-docs/es/"},{"@type":"ListItem","position":2,"name":"Pantalla negra en TV Amlogic","item":"https://leonidas10009.github.io/apollo-2026-docs/es/moonlight-amlogic-pantalla-negra/"}]}]</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../es/" aria-label="Apollo 2026 — inicio">
+        <img src="../../assets/logo.png" alt="" width="36" height="36">
+        <span>Apollo 2026 <small>docs</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../../es/instalar-windows/">Instalar</a>
+        <a href="../../es/hdr-pantalla-virtual/">HDR y pantalla virtual</a>
+        <a href="../../es/android-tv/" class="is-active" aria-current="page">Android TV</a>
+        <a href="../../es/vs-sunshine/">vs Sunshine</a>
+        <a href="../../es/faq/">FAQ</a>
+      </nav>
+      <a class="lang-switch" href="../../moonlight-amlogic-hevc-black-screen/" hreflang="en" lang="en" title="Switch to English">English</a>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+        <a href="../../es/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Pantalla negra en TV Amlogic</span>
+      </nav>
+    <section class="page-head">
+  <p class="eyebrow">Solución de problemas · Android TV · Amlogic</p>
+  <h1>Moonlight o Artemis muestran una pantalla negra en una TV Amlogic</h1>
+  <p class="lead">Si la reproducción HEVC se queda en negro, se congela o va a unos 1 fps en un Xiaomi Mi Box, Onn 4K, Chromecast con Google TV u otro dispositivo Amlogic, el problema suele estar en el decodificador, no en el host. Esta es la solución que se probó en un Xiaomi TV Box S (2.ª gen).</p>
+</section>
+
+<section class="article">
+  <aside class="callout note">
+    <p><strong>Antes de empezar.</strong> Esta página cubre el fallo del decodificador HEVC de Amlogic. No es una guía general de «el stream no arranca». Si el cliente no encuentra el PC o el stream falla antes de aparecer la imagen, usa las <a href="../../es/faq/">preguntas frecuentes</a>.</p>
+  </aside>
+
+  <h2>Qué ves</h2>
+  <ul>
+    <li>El stream conecta, el audio funciona, pero el vídeo está en negro.</li>
+    <li>O la imagen aparece un segundo y se congela.</li>
+    <li>O la reproducción va a unos 1 fps, como una presentación de diapositivas.</li>
+    <li>H.264 funciona; HEVC (H.265) no.</li>
+  </ul>
+  <p>Es un patrón habitual en cajas Amlogic: Xiaomi Mi Box S, Xiaomi TV Stick, Onn 4K, Chromecast con Google TV y dispositivos similares.</p>
+
+  <h2>Por qué ocurre</h2>
+  <p>Android selecciona el decodificador hardware HEVC de Amlogic, <code>c2.amlogic.hevc.decoder</code>. Algunos clientes basados en Moonlight activan las opciones de baja latencia de MediaCodec sobre ese decodificador. En varias versiones de firmware Amlogic esas opciones provocan pantalla negra o una tasa de fotogramas muy baja, mientras el mismo stream funciona en H.264.</p>
+  <p>Es un problema del decodificador del cliente. Reinstalar Apollo, cambiar el cable HDMI o cambiar el codificador del host normalmente no cambia nada.</p>
+
+  <h2>Solución 1: usa Artemis TV 1.0.2 o posterior</h2>
+  <p><a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a> es la edición para Android TV de Artemis 2026. Desde <strong>1.0.2-TV</strong> omite las opciones de baja latencia de MediaCodec para el decodificador HEVC de Amlogic. El pipeline de vídeo, el audio, los mandos y el protocolo Apollo son los mismos que en Artemis 2026; la edición TV añade una interfaz pensada para D-pad y un lanzador Leanback.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>APK</th><th>Para qué sirve</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>artemis-tv.apk</code></td><td>TV y cajas ARM64. Requiere soporte Leanback.</td></tr>
+        <tr><td><code>artemis-tv-universal.apk</code></td><td><strong>Recomendado si rechazan el APK estándar.</strong> Incluye ARM64 y ARM de 32 bits; Leanback no es obligatorio.</td></tr>
+        <tr><td><code>artemis-tv-armeabi-v7a.apk</code></td><td>TV y cajas antiguas de 32 bits.</td></tr>
+        <tr><td><code>artemis-tv-debug.apk</code></td><td>Compilación de depuración para logs. No la uses para reproducción normal.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Descarga desde <a href="https://github.com/leonidas10009/artemis_android_tv/releases">releases de Artemis TV</a>. La release incluye <code>SHA256SUMS.txt</code>. Instala con <code>adb install -r artemis-tv-universal.apk</code> o sideload del APK con un gestor de archivos de la TV.</p>
+  <p>La app TV usa el paquete <code>com.leonidas10009.artemis2026.tv</code>, así que puede convivir con la app móvil de Artemis. Los emparejamientos y ajustes son independientes.</p>
+
+  <h2>Solución 2: prefiere H.264</h2>
+  <p>Si quieres seguir usando Moonlight o la app móvil de Artemis, fuerza H.264 en lugar de HEVC. En el cliente, abre <strong>Ajustes → Change codec settings → Prefer H.264</strong>. H.264 no usa la ruta problemática del HEVC de Amlogic y funciona en las cajas que probamos.</p>
+  <p>El coste es un bitrate más alto para la misma calidad. En red local suele ser aceptable; con Wi-Fi flojo, baja la resolución o el bitrate antes de culpar al host.</p>
+
+  <h2>Solución 3: prueba el APK universal o el de 32 bits</h2>
+  <p>Si la TV dice que la app no es compatible, o el instalador rechaza el APK, el dispositivo puede ser de 32 bits o no exponer Leanback. Usa primero <code>artemis-tv-universal.apk</code> y después <code>artemis-tv-armeabi-v7a.apk</code> si la caja es de 32 bits. Puedes comprobar la ABI con:</p>
+  <pre><code>adb shell getprop ro.product.cpu.abi</code></pre>
+
+  <h2>Qué se ha probado</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dispositivo</th><th>Compilación</th><th>Resultado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Xiaomi TV Box S (2.ª gen)</td><td>1.0.2-TV, <code>artemis-tv-universal.apk</code></td><td>HEVC fluido (2026-11-29)</td></tr>
+        <tr><td>Xiaomi TV Box S (2.ª gen)</td><td>1.0.3-TV</td><td>Instalada y funcionando con normalidad</td></tr>
+        <tr><td>Xiaomi TV Box S (2.ª gen)</td><td>1.0.4-TV</td><td>Cambio solo de menú; pendiente de verificación física</td></tr>
+        <tr><td>Otras cajas Amlogic</td><td>1.0.2-TV o posterior</td><td>Se espera que funcione; no verificado individualmente</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">4K aún no está validado. El entorno de prueba usaba decodificación por software, que no representa una TV 4K con decodificador hardware. Para una prueba 4K real necesitas un panel 4K, un decodificador HEVC hardware y 40–60 Mbps de red estable, preferiblemente Ethernet.</p>
+
+  <h2>Qué no ayuda</h2>
+  <ul>
+    <li>Reinstalar Apollo 2026 o cambiar sus ajustes de codificador.</li>
+    <li>Cambiar el cable HDMI o la entrada de la TV.</li>
+    <li>Cambiar el HDR: eso no arregla un fallo del decodificador. Si la imagen se ve lavada en vez de negra, consulta la <a href="../../es/hdr-pantalla-virtual/">guía de HDR</a>.</li>
+    <li>Instalar el APK móvil de Artemis en la TV y esperar el workaround específico de TV; el arreglo está en Artemis TV.</li>
+  </ul>
+
+  <h2>Si sigue fallando</h2>
+  <p>Abre un issue en <a href="https://github.com/leonidas10009/artemis_android_tv/issues">artemis_android_tv/issues</a> con el modelo de TV, la versión de Android, la variante de APK, el códec seleccionado en la app y una captura de <code>logcat</code>. Las líneas útiles mencionan <code>c2.amlogic.hevc.decoder</code> y <code>MediaCodec</code>.</p>
+
+  <p class="small muted">Relacionado: <a href="../../es/android-tv/">Artemis 2026 en Android TV</a> · <a href="../../es/faq/">preguntas frecuentes</a> · <a href="../../es/instalar-windows/">instalar Apollo 2026 en Windows</a></p>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Apollo 2026</p>
+          <p class="footer-copy">Streaming de juegos autoalojado, de baja latencia, con pantalla virtual HDR para Windows y Linux.</p>
+        </div>
+        <div>
+          <h2>Documentación</h2>
+          <ul>
+            <li><a href="../../es/instalar-windows/">Instalar en Windows</a></li>
+            <li><a href="../../es/hdr-pantalla-virtual/">HDR y pantalla virtual</a></li>
+            <li><a href="../../es/android-tv/">Android TV</a></li>
+            <li><a href="../../es/faq/">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <ul>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026">Apollo 2026</a></li>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026/releases">Releases</a></li>
+            <li><a href="https://github.com/leonidas10009/Artemis-2026">Artemis 2026</a></li>
+            <li><a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a></li>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026/issues">Issues</a></li>
+            <li><a href="https://github.com/leonidas10009/Apollo_2026/blob/main/LICENSE">GPL-3.0</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer">Apollo 2026 es un fork independiente y no oficial del ecosistema Apollo / Sunshine / Moonlight. No está afiliado a ClassicOldSong, LizardByte ni Moonlight Stream. Todo el crédito a sus autores originales.</p>
+      <p class="footer-meta">Documentación actualizada 2026-12-02 · Apollo 2026 1.0.2 · Artemis 2026 1.0.7 · Artemis TV 1.0.4-TV</p>
+    </div>
+  </footer>
+</body>
+</html>

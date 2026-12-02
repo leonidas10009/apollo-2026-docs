@@ -1,0 +1,79 @@
+<section class="page-head">
+  <p class="eyebrow">Troubleshooting · Android TV · Amlogic</p>
+  <h1>Moonlight or Artemis shows a black screen on an Amlogic TV box</h1>
+  <p class="lead">If HEVC playback gives you a black screen, a frozen frame or about 1 fps on a Xiaomi Mi Box, Onn 4K, Chromecast with Google TV or another Amlogic device, the decoder is usually the problem, not the host. This is the fix that was tested on a Xiaomi TV Box S (2nd gen).</p>
+</section>
+
+<section class="article">
+  <aside class="callout note">
+    <p><strong>Before you start.</strong> This page covers the Amlogic HEVC decoder issue. It is not a general “stream does not start” guide. If your client cannot find the PC, or the stream fails before video appears, use the <a href="{{base}}faq/">FAQ</a>.</p>
+  </aside>
+
+  <h2>What you see</h2>
+  <ul>
+    <li>The stream connects, audio works, but the video is black.</li>
+    <li>Or the image appears for a second and freezes.</li>
+    <li>Or playback runs at roughly 1 fps, like a slideshow.</li>
+    <li>H.264 works; HEVC (H.265) does not.</li>
+  </ul>
+  <p>This pattern is common on Amlogic boxes: Xiaomi Mi Box S, Xiaomi TV Stick, Onn 4K, Chromecast with Google TV and similar devices.</p>
+
+  <h2>Why it happens</h2>
+  <p>Android selects the Amlogic HEVC hardware decoder, <code>c2.amlogic.hevc.decoder</code>. Some Moonlight-based clients enable MediaCodec low-latency flags on that decoder. On several Amlogic firmware versions those flags produce a black screen or a very low frame rate, while the same stream works in H.264.</p>
+  <p>It is a client-side decoder problem. Reinstalling Apollo, changing the HDMI cable or switching the host encoder usually changes nothing.</p>
+
+  <h2>Fix 1: use Artemis TV 1.0.2 or newer</h2>
+  <p><a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a> is the Android TV edition of Artemis 2026. From <strong>1.0.2-TV</strong> it skips the MediaCodec low-latency options for the Amlogic HEVC decoder. The video pipeline, audio, gamepads and Apollo protocol are the same as Artemis 2026; the TV build adds a D-pad-first interface and a Leanback launcher.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>APK</th><th>Use it for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>artemis-tv.apk</code></td><td>ARM64 TVs and boxes. Requires Leanback support.</td></tr>
+        <tr><td><code>artemis-tv-universal.apk</code></td><td><strong>Recommended if the standard APK is rejected.</strong> Includes ARM64 and 32-bit ARM; Leanback is not mandatory.</td></tr>
+        <tr><td><code>artemis-tv-armeabi-v7a.apk</code></td><td>Older 32-bit TVs and boxes.</td></tr>
+        <tr><td><code>artemis-tv-debug.apk</code></td><td>Debug build for logs. Do not use it for normal playback.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Download from <a href="https://github.com/leonidas10009/artemis_android_tv/releases">Artemis TV releases</a>. The release includes <code>SHA256SUMS.txt</code>. Install with <code>adb install -r artemis-tv-universal.apk</code>, or sideload the APK with a TV file manager.</p>
+  <p>The TV app uses the package <code>com.leonidas10009.artemis2026.tv</code>, so it can coexist with the mobile Artemis app. Pairings and settings are separate.</p>
+
+  <h2>Fix 2: prefer H.264</h2>
+  <p>If you want to keep Moonlight or the mobile Artemis app, force H.264 instead of HEVC. In the client, open <strong>Settings → Change codec settings → Prefer H.264</strong>. H.264 does not use the problematic Amlogic HEVC path and works on the boxes we tested.</p>
+  <p>The trade-off is a higher bitrate for the same quality. On a local network that is usually fine; on weak Wi-Fi, lower the resolution or bitrate before blaming the host.</p>
+
+  <h2>Fix 3: try the universal or 32-bit APK</h2>
+  <p>If the TV says the app is not compatible, or the installer rejects the APK, the device may be 32-bit or may not expose Leanback. Use <code>artemis-tv-universal.apk</code> first, then <code>artemis-tv-armeabi-v7a.apk</code> if the box is 32-bit. You can check the ABI with:</p>
+  <pre><code>adb shell getprop ro.product.cpu.abi</code></pre>
+
+  <h2>What has been tested</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Device</th><th>Build</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Xiaomi TV Box S (2nd gen)</td><td>1.0.2-TV, <code>artemis-tv-universal.apk</code></td><td>HEVC smooth (2026-11-29)</td></tr>
+        <tr><td>Xiaomi TV Box S (2nd gen)</td><td>1.0.3-TV</td><td>Installed and working normally</td></tr>
+        <tr><td>Xiaomi TV Box S (2nd gen)</td><td>1.0.4-TV</td><td>Menu-only change; physical verification pending</td></tr>
+        <tr><td>Other Amlogic boxes</td><td>1.0.2-TV or newer</td><td>Expected to work; not individually verified</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">4K is not validated yet. The test environment used software decoding, which is not representative of a 4K TV with a hardware decoder. For a real 4K test you need a 4K panel, a hardware HEVC decoder and 40–60 Mbps of stable network, preferably Ethernet.</p>
+
+  <h2>What does not help</h2>
+  <ul>
+    <li>Reinstalling Apollo 2026 or changing its encoder settings.</li>
+    <li>Replacing the HDMI cable or the TV input.</li>
+    <li>Changing HDR settings: that does not fix a decoder failure. If the image is washed out rather than black, see the <a href="{{base}}hdr-virtual-display/">HDR guide</a>.</li>
+    <li>Installing the mobile Artemis APK on a TV and expecting the TV-specific workaround; the fix is in Artemis TV.</li>
+  </ul>
+
+  <h2>If it still fails</h2>
+  <p>Open an issue at <a href="https://github.com/leonidas10009/artemis_android_tv/issues">artemis_android_tv/issues</a> with the TV model, Android version, APK variant, the codec selected in the app and a <code>logcat</code> capture. The useful lines mention <code>c2.amlogic.hevc.decoder</code> and <code>MediaCodec</code>.</p>
+
+  <p class="small muted">Related: <a href="{{base}}android-tv/">Artemis 2026 on Android TV</a> · <a href="{{base}}faq/">FAQ and troubleshooting</a> · <a href="{{base}}install-windows/">Install Apollo 2026 on Windows</a></p>
+</section>

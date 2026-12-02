@@ -115,7 +115,17 @@
 
   <div class="faq-item">
     <h3>Play Protect bloquea Artemis 2026 en mi TV</h3>
-    <p>El APK 1.0.3 ya no declara el servicio de accesibilidad ni los permisos sensibles que provocaban el aviso. Desinstala la versión bloqueada, reinicia la TV y vuelve a instalar el APK arm64 o universal. En Samsung, revisa Auto Blocker; en Android 16, Protección avanzada. La <a href="../../es/android-tv/">guía de Android TV</a> lista el resto de alternativas.</p>
+    <p>El APK 1.0.7 mantiene el conjunto de permisos limpio que eliminó el servicio de accesibilidad y los permisos sensibles que provocaban el aviso. Desinstala la versión bloqueada, reinicia la TV y vuelve a instalar el APK arm64 o universal. En Samsung, revisa Auto Blocker; en Android 16, Protección avanzada. La <a href="../../es/android-tv/">guía de Android TV</a> lista el resto de alternativas.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>¿Por qué Moonlight o Artemis muestran una pantalla negra en mi Xiaomi u Onn?</h3>
+    <p>En dispositivos Amlogic, el decodificador HEVC puede fallar con pantalla negra o unos 1 fps cuando MediaCodec tiene la baja latencia activada. Usa <a href="../../es/moonlight-amlogic-pantalla-negra/">Artemis TV 1.0.2 o posterior</a>, que omite esas opciones para <code>c2.amlogic.hevc.decoder</code>, o configura el cliente para preferir H.264. La guía lista los dispositivos probados y los límites.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>¿Qué es Artemis TV?</h3>
+    <p>Artemis TV es una edición aparte de Artemis 2026 para Android TV: interfaz D-pad, banner Leanback, manifiesto solo TV y el workaround HEVC de Amlogic. Usa un paquete distinto, así que puede instalarse junto a la app móvil. <a href="https://github.com/leonidas10009/artemis_android_tv/releases">Descargar Artemis TV</a>.</p>
   </div>
 
   <div class="faq-item">
@@ -183,6 +193,16 @@
         "@type": "Question",
         "name": "¿Apollo 2026 funciona en Linux?",
         "acceptedAnswer": { "@type": "Answer", "text": "El código soporta Linux, pero este fork publica actualmente solo builds para Windows x64. Los usuarios de Linux deben compilar desde el código fuente. La pantalla virtual SudoVDA es exclusiva de Windows." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué Moonlight o Artemis muestran una pantalla negra en TV Amlogic?",
+        "acceptedAnswer": { "@type": "Answer", "text": "El decodificador HEVC de Amlogic puede fallar con pantalla negra o unos 1 fps cuando MediaCodec tiene la baja latencia activada. Artemis TV 1.0.2 o posterior omite esas opciones para c2.amlogic.hevc.decoder; como alternativa, configura el cliente para preferir H.264." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué es Artemis TV?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Artemis TV es una edición aparte de Artemis 2026 para Android TV con interfaz D-pad, banner Leanback y el workaround HEVC de Amlogic. Usa su propio paquete y puede instalarse junto a la app móvil." }
       }
     ]
   }
@@ -216,13 +236,14 @@
             <li><a href="https://github.com/leonidas10009/Apollo_2026">Apollo 2026</a></li>
             <li><a href="https://github.com/leonidas10009/Apollo_2026/releases">Releases</a></li>
             <li><a href="https://github.com/leonidas10009/Artemis-2026">Artemis 2026</a></li>
+            <li><a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a></li>
             <li><a href="https://github.com/leonidas10009/Apollo_2026/issues">Issues</a></li>
             <li><a href="https://github.com/leonidas10009/Apollo_2026/blob/main/LICENSE">GPL-3.0</a></li>
           </ul>
         </div>
       </div>
       <p class="disclaimer">Apollo 2026 es un fork independiente y no oficial del ecosistema Apollo / Sunshine / Moonlight. No está afiliado a ClassicOldSong, LizardByte ni Moonlight Stream. Todo el crédito a sus autores originales.</p>
-      <p class="footer-meta">Documentación actualizada 2026-11-24 · Apollo 2026 1.0.2 · Artemis 2026 1.0.3</p>
+      <p class="footer-meta">Documentación actualizada 2026-12-02 · Apollo 2026 1.0.2 · Artemis 2026 1.0.7 · Artemis TV 1.0.4-TV</p>
     </div>
   </footer>
 </body>

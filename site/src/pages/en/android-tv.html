@@ -1,12 +1,16 @@
 <section class="page-head">
   <p class="eyebrow">Client · Android TV</p>
   <h1>Stream your PC to Android TV with Artemis 2026</h1>
-  <p class="lead">Artemis 2026 is the Android client built for Apollo 2026. It includes a leanback launcher for Android TV and Google TV, works with a remote or gamepad, and adds Apollo-specific controls such as virtual display switching and remote power actions.</p>
+  <p class="lead">Artemis 2026 is the Android client built for Apollo 2026. It includes a leanback launcher for Android TV and Google TV, works with a remote or gamepad, and adds Apollo-specific controls such as virtual display switching and remote power actions. For a TV-first build with the Amlogic HEVC fix, use <a href="https://github.com/leonidas10009/artemis_android_tv">Artemis TV</a>.</p>
 </section>
 
 <section class="article">
   <aside class="callout note">
     <p><strong>Unofficial fork.</strong> Artemis 2026 is based on Artemis / Moonlight Noir and Moonlight. It is not affiliated with ClassicOldSong, Moonlight Stream or LizardByte. The package name is different from the official Artemis app, so both can be installed side by side without sharing pairings.</p>
+  </aside>
+
+  <aside class="callout tip">
+    <p><strong>On a Xiaomi Mi Box, Onn 4K or another Amlogic box?</strong> If HEVC shows a black screen or about 1 fps, use the <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic HEVC fix</a> or the dedicated <strong>Artemis TV</strong> build below.</p>
   </aside>
 
   <h2>Which APK do I need?</h2>
@@ -16,14 +20,16 @@
         <tr><th>APK</th><th>Use it for</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>Artemis-1.0.3-arm64-v8a.apk</code></td><td><strong>Recommended.</strong> Most Android TV boxes, Google TV devices, phones and tablets from the last few years.</td></tr>
-        <tr><td><code>Artemis-1.0.3-armeabi-v7a.apk</code></td><td>Older 32-bit TVs and boxes.</td></tr>
-        <tr><td><code>Artemis-1.0.3-x86_64.apk</code></td><td>Chromebooks, x86 emulators and unusual Android devices.</td></tr>
-        <tr><td><code>Artemis-1.0.3-universal.apk</code></td><td>Fallback when the installer rejects a specific ABI. Larger file, includes every architecture.</td></tr>
+        <tr><td><code>Artemis-1.0.7-universal.apk</code></td><td><strong>Recommended if you are unsure about the ABI.</strong> Includes arm64-v8a and armeabi-v7a.</td></tr>
+        <tr><td><code>Artemis-1.0.7-arm64-v8a.apk</code></td><td>Most Android TV boxes, Google TV devices, phones and tablets from the last few years.</td></tr>
+        <tr><td><code>Artemis-1.0.7-armeabi-v7a.apk</code></td><td>Older 32-bit TVs and boxes.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-universal.apk</code></td><td>Same ARM coverage without the 3D profile. Smaller download.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-arm64-v8a.apk</code></td><td>64-bit ARM devices without the 3D profile.</td></tr>
+        <tr><td><code>Artemis-1.0.7-lite-armeabi-v7a.apk</code></td><td>32-bit ARM devices without the 3D profile.</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted">Download from <a href="https://github.com/leonidas10009/Artemis-2026/releases">Artemis 2026 releases</a>. The release page also lists SHA-256 hashes. Example for the recommended APK: <code>04cd4887ea918d448453dabbef1d4cf869749543b3ba6e0720bcd9d07098c13f</code>.</p>
+  <p class="small muted">Download from <a href="https://github.com/leonidas10009/Artemis-2026/releases">Artemis 2026 releases</a>. The release includes <code>SHA256SUMS.txt</code> with the hash of every APK. Artemis 2026 is ARM-only: there are no x86 or x86_64 builds.</p>
 
   <h2>Install on Android TV or Google TV</h2>
   <ol class="steps">
@@ -37,7 +43,7 @@
       <ul>
         <li>Install <strong>Downloader</strong> from the Play Store and enter the release URL, or a short link you create yourself.</li>
         <li>Copy the APK to a USB drive and open it with a file manager.</li>
-        <li>Use <code>adb install Artemis-1.0.3-arm64-v8a.apk</code> from a computer on the same network.</li>
+        <li>Use <code>adb install Artemis-1.0.7-arm64-v8a.apk</code> from a computer on the same network.</li>
       </ul>
     </li>
     <li>
@@ -54,10 +60,26 @@
     </li>
   </ol>
 
+  <h2>Artemis TV: a dedicated Android TV edition</h2>
+  <p>Artemis TV is a separate build for televisions and boxes. The standard build requires Leanback; the compatibility APKs do not. It uses a D-pad-first interface, adds a TV banner and keeps the same streaming engine as Artemis 2026. It also includes the Amlogic HEVC workaround that fixes the black screen on Xiaomi and Onn devices.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>TV APK</th><th>Use it for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>artemis-tv.apk</code></td><td>ARM64 TVs and boxes. Requires Leanback support.</td></tr>
+        <tr><td><code>artemis-tv-universal.apk</code></td><td>ARM64 and 32-bit ARM; Leanback is not mandatory. Best fallback if the standard APK is rejected.</td></tr>
+        <tr><td><code>artemis-tv-armeabi-v7a.apk</code></td><td>Older 32-bit TVs and boxes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Download from <a href="https://github.com/leonidas10009/artemis_android_tv/releases">Artemis TV releases</a>. The TV app uses a separate package, so it can coexist with the mobile app. Read the <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic HEVC fix</a> for tested devices, limitations and the H.264 fallback.</p>
+
   <h2>Play Protect blocks the install</h2>
-  <p>Android may show <em>“App blocked to protect your device”</em> when installing an APK from a browser, messenger or file manager. The warning comes from Play Protect, not from the APK signature. Artemis 1.0.2 removed the accessibility service that used to trigger it, and 1.0.3 no longer declares sensitive permissions.</p>
+  <p>Android may show <em>"App blocked to protect your device"</em> when installing an APK from a browser, messenger or file manager. The warning comes from Play Protect, not from the APK signature. Artemis 1.0.2 removed the accessibility service that used to trigger it, and 1.0.7 keeps the clean permission set.</p>
   <ul>
-    <li>Uninstall the blocked version, reboot the TV and install <code>Artemis-1.0.3-arm64-v8a.apk</code> or the universal APK.</li>
+    <li>Uninstall the blocked version, reboot the TV and install <code>Artemis-1.0.7-arm64-v8a.apk</code> or the universal APK.</li>
     <li>On Samsung devices, check <strong>Auto Blocker</strong>. On Android 16, check <strong>Advanced protection</strong>.</li>
     <li>As a last resort, temporarily disable <strong>Play Store → Profile → Play Protect → Scan apps with Play Protect</strong>, install, then re-enable it.</li>
     <li>Installing over ADB with <code>verifier_verify_adb_installs=0</code> also works; restore the setting afterwards.</li>
@@ -94,5 +116,5 @@
     <li>Host and client on the same local network for discovery and pairing.</li>
   </ul>
 
-  <p class="small muted">Related: <a href="{{base}}install-windows/">Install Apollo 2026 on Windows</a> · <a href="{{base}}faq/">FAQ and troubleshooting</a></p>
+  <p class="small muted">Related: <a href="{{base}}install-windows/">Install Apollo 2026 on Windows</a> · <a href="{{base}}moonlight-amlogic-hevc-black-screen/">Amlogic black screen fix</a> · <a href="{{base}}faq/">FAQ and troubleshooting</a></p>
 </section>
