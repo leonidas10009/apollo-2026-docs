@@ -92,7 +92,7 @@ const PAGES = [
     nav: 'android',
     title: 'Artemis 2026 for Android Phones and Tablets — APK & Setup',
     description:
-      'Install Artemis 2026 on an Android phone or tablet: APK variants, requirements, pairing with Apollo 2026 and Apollo-specific features. For TV, use Artemis TV.',
+      'Install Artemis 2026 on an Android phone or tablet: APKs, requirements, pairing with Apollo 2026 and Apollo-specific features. For TV, use Artemis TV.',
     alt: '/es/artemis-2026-android/',
     priority: '0.9',
     changefreq: 'monthly',
@@ -196,7 +196,7 @@ const PAGES = [
     nav: 'android',
     title: 'Artemis 2026 para Android móvil y tablet — APK y guía',
     description:
-      'Instala Artemis 2026 en un móvil o tablet Android: variantes de APK, requisitos, emparejamiento con Apollo 2026 y funciones específicas. Para TV, usa Artemis TV.',
+      'Instala Artemis 2026 en un móvil o tablet Android: APKs, requisitos, emparejamiento con Apollo 2026 y funciones específicas. Para TV, usa Artemis TV.',
     alt: '/artemis-2026-android/',
     priority: '0.8',
     changefreq: 'monthly',
